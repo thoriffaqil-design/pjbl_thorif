@@ -25,7 +25,7 @@ match pilihan:
             luas = sisi * sisi
             keliling = 4 * sisi
             st.success(f"Luas Persegi: {luas:.2f} cm² dan kelilingnya adalah {keliling:.2f} cm")
-            st.balloons()
+            st.snows()
     case "Persegi Panjang":
         st.title("Persegi Panjang")
         st.markdown("Menghitung `luas` dan `keliling` persegi panjang.")
