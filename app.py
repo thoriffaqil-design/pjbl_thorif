@@ -12,7 +12,7 @@ with st.sidebar:
         st.image("geometri.png")
 st.title("Bangun Datar")
 
-pilihan = st.selectbox("Pilihan Bangun Datar", ["Persegi", "Persegi Panjang", "Lingkaran"])
+pilihan = st.selectbox("Pilihan Bangun Datar", ["Persegi", "Persegi Panjang", "Lingkaran", "Segitiga", "Trapesium"])
 st.caption("Dibuat dengan :sparkles: oleh Thorif Aqil An-Nafi Pamungkas")
 
 
@@ -25,7 +25,7 @@ match pilihan:
             luas = sisi * sisi
             keliling = 4 * sisi
             st.success(f"Luas Persegi: {luas:.2f} cm² dan kelilingnya adalah {keliling:.2f} cm")
-            st.snows()
+            st.balloons()
     case "Persegi Panjang":
         st.title("Persegi Panjang")
         st.markdown("Menghitung `luas` dan `keliling` persegi panjang.")
@@ -45,5 +45,31 @@ match pilihan:
             keliling = 2 * 3.14 * jari_jari
             st.success(f"Luas Lingkaran: {luas:.2f} cm² dan kelilingnya adalah {keliling:.2f} cm")
             st.balloons()
+    case "Segitiga":
+        st.title("Segitiga")
+        st.markdown("Menghitung `luas` dan `keliling` segitiga.")
+        alas = st.number_input("Masukkan alas (cm)")
+        tinggi = st.number_input("Masukkan tinggi (cm)")
+        sisi1 = st.number_input("Masukkan sisi 1 (cm)")
+        sisi2 = st.number_input("Masukkan sisi 2 (cm)")
+        sisi3 = st.number_input("Masukkan sisi 3 (cm)")
+        if st.button("Hitung", type="primary"):
+            luas = (alas * tinggi) / 2
+            keliling = sisi1 + sisi2 + sisi3
+            st.success(f"Luas Segitiga: {luas:.2f} cm² dan kelilingnya adalah {keliling:.2f} cm")
+            st.snows()
+    case "Trapesium":
+        st.title("Trapesium")
+        st.markdown("Menghitung `luas` dan `keliling` trapesium.")
+        sisi_atas = st.number_input("Masukkan sisi atas (cm)")
+        sisi_bawah = st.number_input("Masukkan sisi bawah (cm)")
+        tinggi = st.number_input("Masukkan tinggi (cm)")
+        sisi_miring1 = st.number_input("Masukkan sisi miring 1 (cm)")
+        sisi_miring2 = st.number_input("Masukkan sisi miring 2 (cm)")
+        if st.button("Hitung", type="primary"):
+            luas = ((sisi_atas + sisi_bawah) * tinggi) / 2
+            keliling = sisi_atas + sisi_bawah + sisi_miring1 + sisi_miring2
+            st.success(f"Luas Trapesium: {luas:.2f} cm² dan kelilingnya adalah {keliling:.2f} cm")
+            st.snows()
     case _:
         st.error("Terjadi kesalahan.")
